@@ -1,0 +1,9 @@
+{% extends 'principal/base.html' %}
+{% block content %}
+<h2>Agregar Link</h2>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn btn-success mt-2">Guardar</button>
+</form>
+{% endblock %}

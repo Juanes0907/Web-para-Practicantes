@@ -1,0 +1,54 @@
+{% extends 'principal/base.html' %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="card shadow-lg p-4 rounded-4 border-0" style="background: #f9f9ff;">
+        <h2 class="text-center mb-4 fw-bold text-primary">%generador%de%texto%</h2>
+
+        <label for="inputTexto" class="form-label fw-semibold">Ingresa tu texto</label>
+        <textarea class="form-control mb-3 shadow-sm" id="inputTexto" rows="4" placeholder="Escribe aquí..." style="resize: none;"></textarea>
+
+        <div class="text-center mb-3">
+            <button class="btn btn-lg btn-success px-5 rounded-pill fw-bold" onclick="formatearTexto()">
+                Generar
+            </button>
+        </div>
+
+        <label for="outputTexto" class="form-label fw-semibold">Resultado:</label>
+        <input type="text" class="form-control shadow-sm" id="outputTexto" readonly>
+
+        <div id="copiado" class="text-success text-end mt-2 fw-semibold" style="display: none;">
+            ¡Copiado al portapapeles!
+        </div>
+    </div>
+</div>
+
+<script>
+    function formatearTexto() {
+        let texto = document.getElementById("inputTexto").value;
+
+        // Eliminar tildes
+        texto = texto.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+
+        // Pasar a minúsculas y quitar espacios extremos
+        texto = texto.trim().toLowerCase();
+
+        // Reemplazar espacios internos por %
+        texto = texto.replace(/\s+/g, "%");
+
+        // Añadir % al principio y al final
+        texto = `%${texto}%`;
+
+        // Mostrar resultado
+        const output = document.getElementById("outputTexto");
+        output.value = texto;
+
+        // Copiar al portapapeles
+        navigator.clipboard.writeText(texto).then(() => {
+            const mensaje = document.getElementById("copiado");
+            mensaje.style.display = "block";
+            setTimeout(() => mensaje.style.display = "none", 2000);
+        });
+    }
+</script>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends 'principal/base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2 class="mb-4">Lista de Contactos</h2>
+    {% if contactos %}
+        <ul class="list-group">
+            {% for contacto in contactos %}
+                <li class="list-group-item">
+                    <strong>{{ contacto.nombre }}</strong><br>
+                    Teléfono: {{ contacto.telefono }}<br>
+                    Email: {{ contacto.email }}
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <div class="alert alert-warning">No hay contactos registrados aún.</div>
+    {% endif %}
+</div>
+{% endblock %}

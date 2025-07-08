@@ -1,0 +1,12 @@
+{% extends 'principal/base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2 class="mb-4">Subir Contacto</h2>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-success">Guardar Contacto</button>
+    </form>
+</div>
+{% endblock %}

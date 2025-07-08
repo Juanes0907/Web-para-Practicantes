@@ -1,0 +1,131 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap');
+
+/* Reset general */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    background-color: white;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh;
+}
+
+/* Header con fondo morado arriba */
+.header-icesi {
+    background-color: #6C5CE7;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 20px;
+    position: relative;
+}
+
+/* Logo a la izquierda */
+.logo-icesi {
+    position: absolute;
+    left: 40px;
+    max-width: 200px;
+    height: auto;
+}
+
+/* Título centrado */
+.titulo-icesi {
+    font-weight: bold;
+    font-size: 2rem;
+    margin: 0;
+    color: white;
+}
+
+/* Contenido debajo del header con fondo blanco */
+.contenido {
+    background-color: white;
+    padding: 50px 20px;
+}
+
+/* Títulos dentro del contenido */
+h1 {
+    font-weight: 700;
+    color: black;
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+/* Tarjetas */
+.card-menu {
+    width: 230px;
+    height: 180px;
+    border-radius: 20px;
+    text-align: center;
+    padding: 30px 20px;
+    color: white;
+    font-weight: bold;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+}
+
+.card-menu:hover {
+    transform: scale(1.05);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+/* Colores de tarjetas */
+.azul {
+    background-color: rgb(84, 84, 233);
+}
+
+.morado {
+    background-color: rgb(134, 92, 240);
+}
+
+/* Contenedor de tarjetas */
+.container-cards {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 25px;
+}
+/* Colores personalizados para botones del acordeón */
+.accordion-button.bg-azul {
+    background-color: #dbe5ff !important;
+    color: black !important;
+    transition: all 0.3s ease;
+}
+
+.accordion-button.bg-morado {
+    background-color: #e5d8ff !important;
+    color: black !important;
+    transition: all 0.3s ease;
+}
+
+.accordion-button.bg-azul:hover {
+    background-color: #4b45c4 !important;
+    color: white !important;
+}
+
+.accordion-button.bg-morado:hover {
+    background-color: #6b4ed9 !important;
+    color: white !important;
+}
+
+/* También al tener foco o estar activa */
+.accordion-button.bg-azul:not(.collapsed),
+.accordion-button.bg-azul:focus {
+    background-color: #4b45c4 !important;
+    color: white !important;
+}
+
+.accordion-button.bg-morado:not(.collapsed),
+.accordion-button.bg-morado:focus {
+    background-color: #6b4ed9 !important;
+    color: white !important;
+}

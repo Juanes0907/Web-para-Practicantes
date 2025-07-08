@@ -1,0 +1,9 @@
+{% extends 'principal/base.html' %}
+{% block content %}
+<h2>Subir Horario</h2>
+<form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn btn-info mt-2">Subir</button>
+</form>
+{% endblock %}

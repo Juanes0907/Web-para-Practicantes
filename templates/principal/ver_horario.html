@@ -1,0 +1,16 @@
+{% extends 'principal/base.html' %}
+{% block content %}
+<h2>Horario Subido</h2>
+<div class="row">
+    {% for h in horarios %}
+    <div class="col-md-12 mb-3">
+        <div class="card">
+            <img src="{{ h.imagen.url }}" class="card-img-top" alt="Horario" style="width: 100%; height: auto;">
+        </div>
+    </div>
+    {% empty %}
+    <p>No hay horarios subidos.</p>
+    {% endfor %}
+</div>
+
+{% endblock %}

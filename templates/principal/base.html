@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>WEB ICESI</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    {% load static %}
+    <link rel="icon" type="image/webp" href="{% static 'principal/img/blanco.png' %}">
+    <link rel="stylesheet" href="{% static 'principal/css/estilos.css' %}">
+</head>
+
+<body>
+    <div class="header-icesi">
+        <img src="{% static 'principal/img/ICESI_logo_blanco.png' %}" alt="Logo ICESI" class="logo-icesi">
+        <h1 class="titulo-icesi">Centro de Apoyo para Practicantes Icesi</h1>
+    </div>
+
+    <div class="container mt-4">
+        <div class="container-cards">
+            <a href="{% url 'index' %}" class="card-menu azul">Inicio</a>
+            <a href="{% url 'agregar_caso' %}" class="card-menu morado">Agregar Caso</a>
+            <a href="{% url 'ver_casos' %}" class="card-menu azul">Ver Casos</a>
+            <a href="{% url 'agregar_link' %}" class="card-menu morado">Agregar Link</a>
+            <a href="{% url 'ver_links' %}" class="card-menu azul">Ver Links</a>
+            <a href="{% url 'subir_horario' %}" class="card-menu morado">Subir Horario</a>
+            <a href="{% url 'ver_horario' %}" class="card-menu azul">Ver Horario</a>
+            <a href="{% url 'calendario' %}" class="card-menu morado">Generador SGS</a>
+
+            <!-- NUEVOS APARTADOS -->
+            <a href="{% url 'subir_contacto' %}" class="card-menu morado">Subir Contacto</a>
+            <a href="{% url 'ver_contactos' %}" class="card-menu azul">Ver Contactos</a>
+            <a href="{% url 'subir_respuesta' %}" class="card-menu morado">Subir Respuesta</a>
+            <a href="{% url 'ver_respuestas' %}" class="card-menu azul">Ver Respuestas para chat</a>
+        </div>
+
+        <div class="mt-5">
+            {% block content %}{% endblock %}
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
