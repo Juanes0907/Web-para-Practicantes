@@ -1,0 +1,202 @@
+{% extends 'principal/base.html' %}
+{% load static %}
+
+{% block content %}
+<style>
+    /* Estilo base del botón */
+    .accordion-button {
+        background-color: white !important;
+        color: black !important;
+        font-weight: bold;
+        transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    /* Hover Azul */
+    .accordion-button.hover-azul:hover {
+        background-color: rgb(84, 84, 233) !important;
+        color: white !important;
+    }
+
+    /* Hover Morado */
+    .accordion-button.hover-morado:hover {
+        background-color: rgb(84, 84, 233) !important;
+        color: white !important;
+    }
+
+    /* Cuando está expandido */
+    .accordion-button:not(.collapsed) {
+        background-color: rgb(230, 230, 250) !important;
+        color: black !important;
+    }
+
+    /* Enlaces personalizados */
+    .custom-link {
+        color: rgb(84, 84, 233);
+        text-decoration: none;
+        font-weight: bold;
+        transition: color 0.3s ease;
+    }
+
+    .custom-link:hover,
+    .custom-link:focus {
+        color: rgb(134, 92, 240);
+        text-decoration: underline;
+    }
+</style>
+
+<div class="p-4">
+    <div class="card shadow rounded-3 border-0">
+        <div class="card-header text-center fw-bold text-white" 
+             style="background: #6f42c1; border-radius: 10px 10px 0 0;">
+            🌐 Información Cypress 🚀
+        </div>
+
+        <!-- Badges -->
+        <div class="text-center my-3">
+            <span class="badge bg-success">✔ Cypress E2E</span>
+            <span class="badge bg-dark">Node.js >= 18</span>
+            <span class="badge bg-primary">BDD / Cucumber</span>
+            <span class="badge bg-info text-dark">Automatización</span>
+        </div>
+
+        <div class="accordion" id="accordionCypress">
+            
+            <!-- Paso 1 -->
+            <div class="accordion-item mb-2 shadow-sm rounded">
+                <h2 class="accordion-header" id="headingIntro">
+                    <button class="accordion-button collapsed hover-azul" type="button"
+                            data-bs-toggle="collapse" data-bs-target="#collapseIntro"
+                            aria-expanded="false" aria-controls="collapseIntro">
+                        🌟 Paso 1: Cypress E2E Template
+                    </button>
+                </h2>
+                <div id="collapseIntro" class="accordion-collapse collapse"
+                     aria-labelledby="headingIntro" data-bs-parent="#accordionCypress">
+                    <div class="accordion-body">
+                        <p>🚀 <strong>Plantilla base</strong> para pruebas end-to-end (E2E) con Cypress.</p>
+                        <ul class="list-group">
+                            <li class="list-group-item">✅ Manejo de variables de entorno</li>
+                            <li class="list-group-item">✅ Separación de configuraciones</li>
+                            <li class="list-group-item">✅ Estructura limpia y flexible</li>
+                        </ul>
+                        <p class="mt-3">Se puede usar con 
+                            <span class="badge bg-success">Cypress nativo</span> o 
+                            <span class="badge bg-warning text-dark">Cucumber (BDD)</span>.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Paso 2 -->
+            <div class="accordion-item mb-2 shadow-sm rounded">
+                <h2 class="accordion-header" id="headingReq">
+                    <button class="accordion-button collapsed hover-morado" type="button"
+                            data-bs-toggle="collapse" data-bs-target="#collapseReq"
+                            aria-expanded="false" aria-controls="collapseReq">
+                        📌 Paso 2: Requisitos
+                    </button>
+                </h2>
+                <div id="collapseReq" class="accordion-collapse collapse"
+                     aria-labelledby="headingReq" data-bs-parent="#accordionCypress">
+                    <div class="accordion-body">
+                        <table class="table table-bordered text-center">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Requisito</th>
+                                    <th>Versión mínima</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>Node.js</td><td>>= 18</td></tr>
+                                <tr><td>npm o yarn</td><td>Última</td></tr>
+                                <tr><td>Cypress</td><td>^13.x</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Paso 3 -->
+            <div class="accordion-item mb-2 shadow-sm rounded">
+                <h2 class="accordion-header" id="headingInstall">
+                    <button class="accordion-button collapsed hover-azul" type="button"
+                            data-bs-toggle="collapse" data-bs-target="#collapseInstall"
+                            aria-expanded="false" aria-controls="collapseInstall">
+                        ⚡ Paso 3: Instalación
+                    </button>
+                </h2>
+                <div id="collapseInstall" class="accordion-collapse collapse"
+                     aria-labelledby="headingInstall" data-bs-parent="#accordionCypress">
+                    <div class="accordion-body">
+<pre class="bg-dark text-white p-3 rounded">
+git clone https://github.com/tu-org/cypress-template.git
+cd cypress-template
+npm install
+</pre>
+                        <p>Este proyecto usa un archivo <code>.env</code> para configuraciones globales:</p>
+<pre class="bg-dark text-white p-3 rounded">
+cp .env.example .env
+</pre>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Paso 4 -->
+            <div class="accordion-item mb-2 shadow-sm rounded">
+                <h2 class="accordion-header" id="headingStruct">
+                    <button class="accordion-button collapsed hover-morado" type="button"
+                            data-bs-toggle="collapse" data-bs-target="#collapseStruct"
+                            aria-expanded="false" aria-controls="collapseStruct">
+                        📂 Paso 4: Estructura del proyecto
+                    </button>
+                </h2>
+                <div id="collapseStruct" class="accordion-collapse collapse"
+                     aria-labelledby="headingStruct" data-bs-parent="#accordionCypress">
+                    <div class="accordion-body">
+<pre class="bg-light p-3 rounded">
+cypress/
+  e2e/               # Casos de prueba
+  fixtures/           # Datos de prueba (JSON)
+  support/            # Comandos y configuraciones
+  features/           # Escenarios BDD (Gherkin)
+  step_definitions/   # Definición de pasos
+  reports/            # Reportes
+  screenshots/        # Capturas automáticas
+  videos/             # Grabaciones
+.env                  # Variables de entorno
+cypress.config.js     # Configuración Cypress
+package.json          # Scripts y dependencias
+README.md             # Documentación
+</pre>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Paso 5 -->
+            <div class="accordion-item mb-2 shadow-sm rounded">
+                <h2 class="accordion-header" id="headingUse">
+                    <button class="accordion-button collapsed hover-azul" type="button"
+                            data-bs-toggle="collapse" data-bs-target="#collapseUse"
+                            aria-expanded="false" aria-controls="collapseUse">
+                        ▶️ Paso 5: Modos de uso
+                    </button>
+                </h2>
+                <div id="collapseUse" class="accordion-collapse collapse"
+                     aria-labelledby="headingUse" data-bs-parent="#accordionCypress">
+                    <div class="accordion-body">
+                        <p class="mb-2">Esta plantilla soporta varios modos de ejecución:</p>
+                        <ul class="list-group">
+                            <li class="list-group-item">🟢 <code>npm run cy:open</code> → Modo interactivo</li>
+                            <li class="list-group-item">🔵 <code>npm run cy:run:native</code> → Solo pruebas Cypress nativo</li>
+                            <li class="list-group-item">🟡 <code>npm run cy:run:cucumber</code> → Solo pruebas con Cucumber</li>
+                            <li class="list-group-item">🟣 <code>npm run cy:run:all</code> → Ejecutar todos los estilos</li>
+                            <li class="list-group-item">📊 <code>npm run test:full</code> → Generar reporte HTML completo</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+{% endblock %}

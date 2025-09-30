@@ -12,10 +12,11 @@ urlpatterns = [
     path('subir_horario/', views.subir_horario, name='subir_horario'),
     path('ver_horario/', views.ver_horario, name='ver_horario'),
     path('calendario/', views.calendario, name='calendario'),
-
-    # ✅ NUEVOS APARTADOS
     path('subir_contacto/', views.subir_contacto, name='subir_contacto'),
     path('ver_contactos/', views.ver_contactos, name='ver_contactos'),
     path('subir_respuesta/', views.subir_respuesta, name='subir_respuesta'),
     path('ver_respuestas/', views.ver_respuestas, name='ver_respuestas'),
+    path('info_cypress/', views.info_cypress, name='info_cypress'),
+    path('consultas/', views.consultas, name='consultas'),
+
 ]

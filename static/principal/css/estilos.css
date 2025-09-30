@@ -18,7 +18,7 @@ body {
     min-height: 100vh;
 }
 
-/* Header con fondo morado arriba */
+/* Header */
 .header-icesi {
     background-color: #6C5CE7;
     color: white;
@@ -29,7 +29,7 @@ body {
     position: relative;
 }
 
-/* Logo a la izquierda */
+/* Logo */
 .logo-icesi {
     position: absolute;
     left: 40px;
@@ -37,7 +37,7 @@ body {
     height: auto;
 }
 
-/* Título centrado */
+/* Título */
 .titulo-icesi {
     font-weight: bold;
     font-size: 2rem;
@@ -45,13 +45,13 @@ body {
     color: white;
 }
 
-/* Contenido debajo del header con fondo blanco */
+/* Contenido */
 .contenido {
     background-color: white;
     padding: 50px 20px;
 }
 
-/* Títulos dentro del contenido */
+/* Títulos internos */
 h1 {
     font-weight: 700;
     color: black;
@@ -59,42 +59,55 @@ h1 {
     margin-bottom: 40px;
 }
 
-/* Tarjetas */
-.card-menu {
-    width: 230px;
-    height: 180px;
-    border-radius: 20px;
-    text-align: center;
-    padding: 30px 20px;
-    color: white;
-    font-weight: bold;
-    text-decoration: none;
-    transition: all 0.3s ease;
-    box-shadow: 0 6px 15px rgba(0,0,0,0.1);
-}
-
-.card-menu:hover {
-    transform: scale(1.05);
-    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
-}
-
-/* Colores de tarjetas */
-.azul {
-    background-color: rgb(84, 84, 233);
-}
-
-.morado {
-    background-color: rgb(134, 92, 240);
-}
-
-/* Contenedor de tarjetas */
+/* Contenedor tarjetas */
 .container-cards {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
     gap: 25px;
 }
-/* Colores personalizados para botones del acordeón */
+
+/* Tarjetas */
+.card-menu {
+    width: 180px;
+    height: 150px;
+    border-radius: 20px;
+    text-align: center;
+    padding: 20px 15px;
+    color: white;
+    font-weight: bold;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-size: 0.9rem;
+}
+
+/* Ícono dentro de tarjeta */
+.card-menu i {
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+}
+
+/* Hover */
+.card-menu:hover {
+    transform: scale(1.05);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.2);
+}
+
+/* Colores */
+.azul {
+    background-color: #5454e9;
+}
+
+.morado {
+    background-color: #865cf0;
+}
+
+/* Acordeón */
 .accordion-button.bg-azul {
     background-color: #dbe5ff !important;
     color: black !important;
@@ -117,7 +130,6 @@ h1 {
     color: white !important;
 }
 
-/* También al tener foco o estar activa */
 .accordion-button.bg-azul:not(.collapsed),
 .accordion-button.bg-azul:focus {
     background-color: #4b45c4 !important;
@@ -128,4 +140,14 @@ h1 {
 .accordion-button.bg-morado:focus {
     background-color: #6b4ed9 !important;
     color: white !important;
+}
+video {
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.container-cards {
+    margin-bottom: 2rem;
 }

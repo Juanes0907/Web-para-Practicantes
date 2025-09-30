@@ -1,0 +1,140 @@
+{% extends 'principal/base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="text-center mb-4 fw-bold text-gradient">Consultas para Base de Datos</h2>
+
+    <div class="table-responsive shadow-lg rounded-4 animate__animated animate__fadeIn">
+        <table class="table align-middle text-center rounded-4 overflow-hidden">
+            <thead class="text-white" style="background: linear-gradient(90deg, #6a11cb 0%, #2575fc 100%);">
+                <tr>
+                    <th scope="col">Tipo Consulta</th>
+                    <th scope="col">Audiencia</th>
+                    <th scope="col">Resultado</th>
+                    <th scope="col">Consulta</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Academica</td>
+                    <td>Profesores</td>
+                    <td></td>
+                    <td><code>select * from icesi.zcrcont cont where cont.zcrcont_crn = 12585;</code></td>
+                </tr>
+                <tr>
+                    <td>Usuarios</td>
+                    <td>General</td>
+                    <td>Información general de una persona</td>
+                    <td><code>select * from spbpers where spbpers_ssn = '1144196250';</code></td>
+                </tr>
+                <tr>
+                    <td>Usuarios</td>
+                    <td>General</td>
+                    <td>Consulta para hallar el PIDM de un usuario</td>
+                    <td><code>SELECT * FROM spriden WHERE spriden_pidm = 'pidm';</code></td>
+                </tr>
+                <tr>
+                    <td>Contratos</td>
+                    <td>Colaboradores</td>
+                    <td>Conocer fecha inicio y fin de contratos</td>
+                    <td><code>SELECT * FROM INT_HUMANO.INT_PERSON@people WHERE PERSON_SSN = '1112099757';</code></td>
+                </tr>
+                <tr>
+                    <td>Permisos</td>
+                    <td>Colaboradores</td>
+                    <td>Consultar clases asignadas</td>
+                    <td><code>SELECT guruobj_userid, Guruobj_object, GURUOBJ_ROLE FROM guruobj WHERE guruobj_userid = 'ICESI_ELEARNING';</code></td>
+                </tr>
+                <tr>
+                    <td>Permisos</td>
+                    <td>Colaboradores</td>
+                    <td>Permisos asignados</td>
+                    <td><code>SELECT * FROM GURUCLS WHERE GURUCLS_USERID = 'I_1109666639';</code></td>
+                </tr>
+                <tr>
+                    <td>Cursos</td>
+                    <td>Profesores</td>
+                    <td>Cursos asignados</td>
+                    <td><code>SELECT * FROM sirasgn WHERE sirasgn_pidm ='231970';</code></td>
+                </tr>
+                <tr>
+                    <td>Financiera</td>
+                    <td>Estudiantes</td>
+                    <td>Pagos de un usuario</td>
+                    <td><code>select * from tbraccd where tbraccd_pidm =22261 and tbraccd_term_code ='202510';</code></td>
+                </tr>
+                <tr>
+                    <td>Contratos</td>
+                    <td>Colaboradores</td>
+                    <td>Tipo de contrato</td>
+                    <td><code>SELECT * FROM empleado@bdicesi WHERE CEDULA = '1144196250';</code></td>
+                </tr>
+                <tr>
+                    <td>Cursos</td>
+                    <td>Profesores</td>
+                    <td>Horario por NRC</td>
+                    <td><code>SELECT SSRMEET_BEGIN_TIME, SSRMEET_END_TIME FROM ssrmeet WHERE SSRMEET_CRN = 12081;</code></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<style>
+/* Título con gradiente */
+.text-gradient {
+    background: linear-gradient(90deg, #6a11cb, #2575fc);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Animación de aparición */
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(20px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+.table-responsive {
+    animation: fadeIn 0.8s ease-in-out;
+}
+
+/* Estilo de la tabla */
+.table {
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+/* Filas normales blancas */
+.table tbody tr {
+    background-color: white;
+    transition: background 0.3s ease, transform 0.2s ease;
+}
+
+/* Hover filas alternando azul y morado (fila completa horizontal) */
+.table tbody tr:nth-child(odd):hover {
+    background-color: #3b82f6 !important; /* azul */
+    color: white;
+}
+.table tbody tr:nth-child(even):hover {
+    background-color: #9333ea !important; /* morado */
+    color: white;
+}
+
+/* Quitar fondos internos de las celdas para que el tr pinte toda la fila */
+.table tbody td {
+    background: transparent !important;
+}
+
+/* Código SQL estilizado */
+code {
+    background-color: #f1f3f6; /* blanquito */
+    color: #000; /* texto negro */
+    font-weight: bold; /* negrita */
+    padding: 6px 12px;
+    border-radius: 6px;
+    display: inline-block;
+    font-family: "Courier New", monospace;
+    font-size: 0.95rem;
+}
+</style>
+{% endblock %}

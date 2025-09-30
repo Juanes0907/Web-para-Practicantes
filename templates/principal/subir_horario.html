@@ -1,9 +1,20 @@
 {% extends 'principal/base.html' %}
+
 {% block content %}
-<h2>Subir Horario</h2>
-<form method="post" enctype="multipart/form-data">
-    {% csrf_token %}
-    {{ form.as_p }}
-    <button type="submit" class="btn btn-info mt-2">Subir</button>
-</form>
+<div class="container mt-4">
+    <div class="card shadow-lg border-0">
+        <div class="card-header text-white" style="background-color: #6C5CE7;">
+         <center> <h4 class="mb-0">Subir Horario</h4></center>
+        </div>
+        <div class="card-body">
+            <form method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button type="submit" class="btn text-white mt-3" style="background-color: #5f5df7;">
+                    Subir
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
 {% endblock %}

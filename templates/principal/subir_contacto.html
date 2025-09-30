@@ -2,11 +2,21 @@
 
 {% block content %}
 <div class="container mt-4">
-    <h2 class="mb-4">Subir Contacto</h2>
-    <form method="post">
-        {% csrf_token %}
-        {{ form.as_p }}
-        <button type="submit" class="btn btn-success">Guardar Contacto</button>
-    </form>
+    <div class="card shadow-lg border-0">
+        <!-- Fondo morado suave para la cabecera de la tarjeta -->
+        <div class="card-header text-white" style="background-color: #6C5CE7;">
+            <center><h4 class="mb-0">Subir Contacto</h4></center>
+        </div>
+        <div class="card-body">
+            <form method="post">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <!-- Botón con morado intenso -->
+                <button type="submit" class="btn text-white mt-3" style="background-color: #514ff3;">
+                    Guardar Contacto
+                </button>
+            </form>
+        </div>
+    </div>
 </div>
 {% endblock %}

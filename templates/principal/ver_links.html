@@ -9,7 +9,6 @@
         transition: background-color 0.3s ease, color 0.3s ease;
     }
 
-    /* Hover: intercalado azul y morado */
     .accordion-button.hover-azul:hover {
         background-color: rgb(84, 84, 233) !important;
         color: white !important;
@@ -20,7 +19,6 @@
         color: white !important;
     }
 
-    /* Cuando están activos (desplegados) */
     .accordion-button:not(.collapsed) {
         background-color: rgb(230, 230, 250) !important;
         color: black !important;
@@ -40,27 +38,36 @@
     }
 </style>
 
-<h2 class="text-center mb-4">Links Registrados</h2>
-<div class="accordion" id="linksAccordion">
-    {% for link in links %}
-    <div class="accordion-item">
-        <h2 class="accordion-header" id="linkHeading{{ forloop.counter }}">
-            <button
-                class="accordion-button collapsed {% if forloop.counter|divisibleby:2 %}hover-morado{% else %}hover-azul{% endif %}"
-                type="button"
-                data-bs-toggle="collapse"
-                data-bs-target="#linkCollapse{{ forloop.counter }}">
-                {{ link.titulo }}
-            </button>
-        </h2>
-        <div id="linkCollapse{{ forloop.counter }}" class="accordion-collapse collapse" data-bs-parent="#linksAccordion">
-            <div class="accordion-body">
-                <a href="{{ link.url }}" target="_blank" class="custom-link">{{ link.url }}</a>
+<div class="container mt-5">
+    <div class="card shadow-lg rounded-4 border-0" style="background-color: #ffffff;">
+        <div class="card-body p-4">
+            <h3 class="text-center mb-4 text-white py-2 rounded" style="background-color: #6C5CE7;">
+                Links Registrados
+            </h3>
+
+            <div class="accordion" id="linksAccordion">
+                {% for link in links %}
+                <div class="accordion-item mb-2 shadow-sm rounded-3">
+                    <h2 class="accordion-header" id="linkHeading{{ forloop.counter }}">
+                        <button
+                            class="accordion-button collapsed {% if forloop.counter|divisibleby:2 %}hover-morado{% else %}hover-azul{% endif %}"
+                            type="button"
+                            data-bs-toggle="collapse"
+                            data-bs-target="#linkCollapse{{ forloop.counter }}">
+                            {{ link.titulo }}
+                        </button>
+                    </h2>
+                    <div id="linkCollapse{{ forloop.counter }}" class="accordion-collapse collapse" data-bs-parent="#linksAccordion">
+                        <div class="accordion-body">
+                            <a href="{{ link.url }}" target="_blank" class="custom-link">{{ link.url }}</a>
+                        </div>
+                    </div>
+                </div>
+                {% empty %}
+                <div class="alert alert-warning text-center fw-semibold">No hay links registrados.</div>
+                {% endfor %}
             </div>
         </div>
     </div>
-    {% empty %}
-    <p class="text-center">No hay links registrados.</p>
-    {% endfor %}
 </div>
 {% endblock %}

@@ -27,43 +27,48 @@
       transition: background-color 0.3s ease, color 0.3s ease;
   }
 
-  /* Morado si índice par */
   .item-morado:hover .accordion-button {
       background-color: var(--morado);
       color: white;
   }
 
-  /* Azul si índice impar */
   .item-azul:hover .accordion-button {
       background-color: var(--azul);
       color: white;
   }
 
-  /* Al estar expandido (abierto), que no se quede morado o azul */
   .accordion-button:not(.collapsed) {
       background-color: #f9f9f9;
       color: black;
   }
 </style>
 
-<h2>Casos Registrados</h2>
-<div class="accordion" id="casosAccordion">
-    {% for caso in casos %}
-    <div class="accordion-item custom-item {% if forloop.counter|divisibleby:"2" %}item-morado{% else %}item-azul{% endif %}">
-        <h2 class="accordion-header" id="heading{{ forloop.counter }}">
-            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse{{ forloop.counter }}">
-                {{ caso.titulo }}
-            </button>
-        </h2>
-        <div id="collapse{{ forloop.counter }}" class="accordion-collapse collapse" data-bs-parent="#casosAccordion">
-            <div class="accordion-body">
-                {{ caso.descripcion|linebreaksbr }}
-            </div>
-        </div>
+<div class="container mt-4">
+  <div class="card shadow-lg border-0">
+    <div class="card-header text-white" style="background-color: #6C5CE7;">
+     <center><h4 class="mb-0">Casos Registrados</h4></center> 
     </div>
-    {% empty %}
-    <p>No hay casos registrados.</p>
-    {% endfor %}
+    <div class="card-body">
+      <div class="accordion" id="casosAccordion">
+          {% for caso in casos %}
+          <div class="accordion-item custom-item {% if forloop.counter|divisibleby:"2" %}item-morado{% else %}item-azul{% endif %}">
+              <h2 class="accordion-header" id="heading{{ forloop.counter }}">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse{{ forloop.counter }}">
+                      {{ caso.titulo }}
+                  </button>
+              </h2>
+              <div id="collapse{{ forloop.counter }}" class="accordion-collapse collapse" data-bs-parent="#casosAccordion">
+                  <div class="accordion-body">
+                      {{ caso.descripcion|linebreaksbr }}
+                  </div>
+              </div>
+          </div>
+          {% empty %}
+          <div class="alert alert-warning mt-2">No hay casos registrados.</div>
+          {% endfor %}
+      </div>
+    </div>
+  </div>
 </div>
 
 {% endblock %}

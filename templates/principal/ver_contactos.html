@@ -2,19 +2,25 @@
 
 {% block content %}
 <div class="container mt-4">
-    <h2 class="mb-4">Lista de Contactos</h2>
-    {% if contactos %}
-        <ul class="list-group">
-            {% for contacto in contactos %}
-                <li class="list-group-item">
-                    <strong>{{ contacto.nombre }}</strong><br>
-                    Teléfono: {{ contacto.telefono }}<br>
-                    Email: {{ contacto.email }}
-                </li>
-            {% endfor %}
-        </ul>
-    {% else %}
-        <div class="alert alert-warning">No hay contactos registrados aún.</div>
-    {% endif %}
+    <div class="card shadow-lg border-0">
+        <div class="card-header text-white" style="background-color: #6C5CE7;">
+         <center>  <h4 class="mb-0">Lista de Contactos</h4></center> 
+        </div>
+        <div class="card-body">
+            {% if contactos %}
+                <ul class="list-group">
+                    {% for contacto in contactos %}
+                        <li class="list-group-item">
+                            <strong>{{ contacto.nombre }}</strong><br>
+                            Teléfono: {{ contacto.telefono }}<br>
+                            Email: {{ contacto.email }}
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <div class="alert alert-warning mt-2">No hay contactos registrados aún.</div>
+            {% endif %}
+        </div>
+    </div>
 </div>
 {% endblock %}

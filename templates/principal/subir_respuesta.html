@@ -2,11 +2,19 @@
 
 {% block content %}
 <div class="container mt-4">
-    <h2 class="mb-4">Subir Respuesta</h2>
-    <form method="post">
-        {% csrf_token %}
-        {{ form.as_p }}
-        <button type="submit" class="btn btn-primary">Guardar Respuesta</button>
-    </form>
+    <div class="card shadow-lg border-0">
+        <div class="card-header text-white" style="background-color: #6C5CE7;">
+           <center><h4 class="mb-0">Subir Respuesta</h4></center> 
+        </div>
+        <div class="card-body">
+            <form method="post">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button type="submit" class="btn text-white mt-3" style="background-color: #5f5df7;">
+                    Guardar Respuesta
+                </button>
+            </form>
+        </div>
+    </div>
 </div>
 {% endblock %}

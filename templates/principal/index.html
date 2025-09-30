@@ -1,7 +1,19 @@
 {% extends 'principal/base.html' %}
+{% load static %}
+
 {% block content %}
 <div class="text-center">
+    <p class="lead">
+        Núcleo de apoyo para gestionar casos, enlaces, horarios y el día a día del practicante.
+    </p>
 
-    <p class="lead">Núcleo de apoyo para gestionar casos, enlaces, horarios y el día a día del practicante.</p>
+    <div class="d-flex justify-content-center">
+        <div class="ratio ratio-16x9" style="max-width: 1000px;">
+            <video autoplay muted loop playsinline>
+                <source src="{% static 'principal/videos/bienvenida.mp4' %}" type="video/mp4">
+                Tu navegador no soporta el video.
+            </video>
+        </div>
+    </div>
 </div>
 {% endblock %}
