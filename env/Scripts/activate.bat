@@ -8,7 +8,7 @@ if defined _OLD_CODEPAGE (
     "%SystemRoot%\System32\chcp.com" 65001 > nul
 )
 
-set VIRTUAL_ENV=D:\aprendiz\mi_web_util\env
+set VIRTUAL_ENV=C:\Users\1117017747\Desktop\web\Web-para-Practicantes\env
 
 if not defined PROMPT set PROMPT=$P$G
 
